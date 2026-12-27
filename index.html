@@ -61,9 +61,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 0}
 <h1>FLSA Lookup<small>Green Bay Metro Fire Department</small></h1>
 </div>
 <nav id="nav">
-<button data-v="date" class="on">By Date</button>
-<button data-v="flsa">By FLSA #</button>
+<button data-v="flsa" class="on">By FLSA #</button>
 <button data-v="cal">Calendar</button>
+<button data-v="date">By Date</button>
 <button data-v="set">Settings</button>
 </nav>
 </div></header>
@@ -85,7 +85,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 0}
 .st b{display:block;margin-bottom:4px}
 .st span{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:600}
 </style>
-<section class="view on" id="v-date">
+<section class="view" id="v-date">
 <div class="card">
   <div class="row">
     <button class="btn" id="dPrev" title="Previous day">&#9664;</button>
@@ -117,7 +117,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 0}
 .chips button.on.sA{background:var(--A);border-color:var(--A)}.chips button.on.sB{background:var(--B);border-color:var(--B)}.chips button.on.sC{background:#111;border-color:#111}
 .chips button.sh{width:auto;padding:6px 14px}
 </style>
-<section class="view" id="v-flsa">
+<section class="view on" id="v-flsa">
 <div class="card">
   <div class="row" style="gap:20px;align-items:flex-start">
     <label class="f">Year<input type="number" id="fYear" min="2020" max="2099" style="width:100px"></label>
@@ -353,7 +353,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const shiftPill = s => '<span class="pill b' + s + '">' + s + '</span>';
 
 // ---------- state ----------
-const state = { view: 'date', date: iso(new Date()), fYear: new Date().getFullYear(), fShift: 'All', fNum: 1, cShift: 'A', cNum: 1, cSpan: 1, calY: new Date().getFullYear(), calM: new Date().getMonth() + 1 };
+const state = { view: 'flsa', date: iso(new Date()), fYear: new Date().getFullYear(), fShift: 'All', fNum: 1, cShift: 'A', cNum: 1, cSpan: 1, calY: new Date().getFullYear(), calM: new Date().getMonth() + 1 };
 const $ = id => document.getElementById(id);
 
 // ---------- views ----------
