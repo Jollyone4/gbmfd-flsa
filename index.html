@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBMFD FLSA Lookup</title>
+<meta name="claude:search" content="Shift and FLSA day lookup for the Green Bay Metro Fire Department A/B/C rotation. Pick a date to see which shift is on duty, its FLSA number, holidays and the roster positions assigned that FLSA day, and whether it is the first, middle or last day of the three-day round; a month calendar shows your shift's work days with your FLSA day highlighted; pick a shift and FLSA number to list every date it falls on in a year; Settings hold the rotation anchor dates, holiday list and roster. A firefighter shift schedule lookup tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e3e7ee;--acc:#b91c1c;--accbg:#fee2e2;--navy:#0f1f3d;--navy2:#1b335f;--gold:#d4a017;--shadow:0 1px 2px rgba(15,31,61,.06),0 6px 18px rgba(15,31,61,.07);--A:#dc2626;--B:#16a34a;--C:#111827;--hol:#f59e0b;--holbg:#fef3c7;--today:#fde68a}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b24;--ink:#f3f4f6;--mut:#9ca3af;--line:#2a3140;--acc:#ef4444;--accbg:#4a1d1d;--navy:#0a1527;--navy2:#13264a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.35);--C:#e5e7eb;--holbg:#4a3a10;--today:#5a4a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.sA{color:var(--A)}.sB{color:var(--B)}.sC{color:var(--C)}
+.bA{background:var(--A);color:#fff}.bB{background:var(--B);color:#fff}.bC{background:#111;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:radial-gradient(120% 160% at 0% 0%,#1d3a6b 0%,var(--navy) 45%,#0b1323 100%);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#e0393e 0 34%,#e8a33d 34% 67%,#f3f4f6 67%)}
+.hwrap{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;flex:1;min-width:260px}
+.brand img{height:62px;width:auto;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+h1{font-size:22px;margin:0;line-height:1.05;letter-spacing:-.01em;font-weight:800}
+h1 small{display:block;color:#e8a33d;font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+@media(max-width:600px){.hwrap{justify-content:center}.brand{justify-content:center;min-width:0}nav{width:100%;justify-content:center}nav button{flex:1;padding:8px 6px;font-size:14px}}
+nav{display:flex;gap:2px;background:rgba(255,255,255,.1);padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+nav button{border:0;background:transparent;padding:8px 15px;border-radius:9px;cursor:pointer;color:rgba(255,255,255,.75);font-weight:600;transition:background .15s,color .15s}
+nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 70px}
+.view{display:none}.view.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+input,select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);min-width:0}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.btn{padding:9px 14px;border:1px solid var(--line);background:var(--card);border-radius:9px;cursor:pointer;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:background .12s}
+.btn:hover{background:var(--bg)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.p:hover{filter:brightness(1.08)}
+.btn.s{padding:6px 10px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px 8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.03em}
+.hol{color:#92400e;background:var(--holbg);padding:1px 8px;border-radius:6px;font-size:13px;display:inline-block;margin:1px 0;font-weight:600}
+@media(prefers-color-scheme:dark){.hol{color:#fcd34d}}
+.mut{color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 0}
+</style>
+<header><div class="hwrap">
+<div class="brand">
+<img src="data:image/webp;base64,UklGRtggAABXRUJQVlA4WAoAAAAQAAAAiAAAlQAAQUxQSLsDAAABClq0bZuSpBcRqbJtq23btm3btm3b7rJt27ZtxGtkxLv3xt3ve8c5ETEBtFn199C3vytzs/K3oX9ZOScqfRP6WJkDLdqHfm7fzLm2I0Nf92ntWDsN/T2CTu07Iu9z2deh06fn/S505oyloe/lDDcKL5XQ/8JCB1J3b8kjVElZSz62McRITVoqeTYdouSzYqXmWyFSioXqv6ShUKobq/JnHq1UMdTkrzxebWKkba88YlEDe04MMU/USIeMDVELI1y8JMS9RLKSDSFylUypa1eG2FdKqpTEgxtC9PogA7LkpXwclBIWPb8jFogWfbM9jIfbdWMYF9k9Nuj9sUEO3hwTRNvOjQnatkbfmMAawXsxgQEvkVggSu63OBZQA7aYFQtmKZnqGgskRfKFWMCA5Kk7Y4DK/1qsjwGi/ys3MQZMLPe/5BcxgMn/8co0PGpQ6qHb4PHQ0trMhadSWoWO8KRCaXwenjLjFTvAyRWZDlkKTpip5nhwlEypbuBUMvFOcHcyy1PT0CjZ7LkBmu6ZTfFgaIOLs+En0D5h1ufsAsZzsjtwKzCV7FrPBMbW2VXoAEwqZMengTGIeF0aFjXKkStgrWCU6hNgsXoU/giLQeTbYEm043aC0uOiNV4NSiVaUV9QLIqWeAEUE9F4I6ibaPDwrZA2HGKixTRIYxqZKPwe0nc0wach3RcYvXonIL3GzBErAK1QM5WHAxpe2Qw/AfQJDT8C6CZTx++Cw2NNNVwNRxuaKuwGR2mK98G5j8avh0Nzh24Cs+lQc/VGgJF65oq+A/NdkTneA0Zp8ZpdUCg2DlgMhQfYKB4EZVCxDX4A5QNafQCK2DkBitipNQ8I1U5BeyDt1U7iaSBM2OF1QJSWD1oHY/3BtuqPgDGglq3kNzA+o/VXYLxq77KtIPQye23ngaDaKx4AQovt8X0QDBx8AMSDLhy9C8K2A12oNQ/C7CouJH+H8HvKBT4NgYGT10AQNw5YC2DtAW7U6AOANdzgZwCEjj4B4AlXzt/sPVFX2s733nx1JdXHexRX+L73GDh7t/fEnQO3e267uFNpmuem0Z3C9p5rT3cSr3tO6A7P3ek1PZcO777Qa7q7S1W6e03FJX7qtU/p9CNeE7cu2OKxdSe7VX+Kx6bWdSs5yGO9k27xM4+9FTh+u8fudG2/bd6iulZ2mLdY1rWC37xFdS3xireUrvHcXZ7iuYHz7eZ5iu3cq9LVU1LFPX7kKWUOPpr2EjUXjlvjJR6XC3WmeIl1coH9vSTMyQ+9JDYAAFZQOCD2HAAAMFwAnQEqiQCWAD49FolDIiEhGTwGhCADxLYAaIAhf4vfvxs9jur/1P8Rfk30jE3+XLyR/v/73+TPva/6X93/t/wG/Q//W9wD9Y/+T6TnqL/aP1Af1H/Ifsl7rP+L/4P+u9yH7H/9H/Of6T5AP6D/ivWm/vXsE/3H/Tf/f3AP5f/cf+X64H7nfBV/XP9z+23/V+Rn9mf/z/uvcA/9HqAf9brN+oH9k7XP6x+Q37r+sfhB82/tn7L/2v2Jf33ypcy/5/0S/jv10+7/079yf7N7d/6DwZ+KWoF+M/zL/Kfrj/w/cb+A/znboWC/539q9gL3C+lf5P/BfuX/hfQ6/o/Q76l/6D7dvsA/lP83/zP5sf4b///Wf+f8Fryz2A/5X/UP9//i/yk+l/+R/7H+V/NP26fmP9+/6n+G/zX7JfYR/LP6h/vP7/+9/+p///1l+zT9uvZm/Yj/5K2fwKPGAwEl3HjC9oKYkUpq5bUMz9mva7yzAooJtyY70QGWEusehxltZxGoLvqvJ+hYy6JcUyiLhaDdqtgRvGVNCd9APahc3BgNP6TCTXAICiubw60hx3S8XGLB5DFGO8GJJUga4b/zpZSy7G4So0sVhgnXEuWhT/hP45+mTU2xPqnele0D07VIx5YctQfz8DYNZQKtzOK38vbOXvJ3pkE350XPK/VjbU5mpDmbSYiNCWpHC+9qp+A7EA3wMpEBw5MhexbCUGRb4bcVafbEqnJC9uKBNJd7dslbMOzAeFXKXIbRAKoRZJ0RTNo8kKiwReSqEvb/H2Tckf8XHZEQOdBD0Vnuh3K6Oxxvu9AIxkXmZRjPTfMuuAZkC88LVpxLVaALA0fTh/4hZ41Rgt8/stscPmNs9BBfjNuBiEkKJ5RYv9wjLcTBqJlB+NGBxobZO6Rv7knfBH14+AzXn9+RwJgoALdP3i/iyYBSGYyD6z2i51dvIy/g3GXj1W3+Q/0Mmbo56RpIELnUnT8wkFx5lm/pgaAA/v/k4Y//9kcww+4BhuO3yjku4yzf4zcz94BZy0l4AE5iM5kfyYv9LjPT+XMA+t8eyuLuvl2tzV/nv/YuU8p9Y/l4HWpuR/HoI7i33oIYqtpMF5+Iw3rhbH7fkuD/sB1LEepRQAQi24KByYvhChowvPor6eDpfA5fW4C7tbYUHk51GTHX5+JcqyVmpAKGoRBGCCp0QI03EYnLf37T9PLvWKhY16kxumVtJjNJdj7N08ab3T6CxZASRQSTEmHNPC0hBFFX32143+9pFPJQW5oShjS5Mb6nZjBgEFYBEGg6C4P9S1Mcnwz4eVJBOZtrPdhmAI7tzMZ/NTbCGBrzT2P0WBtQflZCiKna4kIKaA3KqlU24HralGUOyhEwXeZ28ZIW6F6VmBLtK1EAGHamzwfzJI2B4K/45dHYZ2F24TN00U44aTMn1/RihycLqRkfh7tlsjbo8zQz5BqTRxTRqyX+WvgsOiPOWRLwZts2ROUcvi5BZkx8a+cHmyrVaGX5zHNIAxuNgEBHH8bttHDu4t/FYfdx8ds8akfcsTwGyqs1g6WOoBuh1bYdDvuEsa3frvCsRb3asVInuZChq7Czd/FiEtCLTfcQgqVIwZrCsaF/qqNTRt672Q1ZiyJgEJr8oJwbq6fjvUl40wiuzzixKGs3751dljrilqoqPKx1yUz67YND988uD3G2SAXjBzV9dXnckFR4L1PzMa3r6u+W5Xc4dTaI7wrhMMBe4VOJV+VfcU5vs/6S1zeMHaKNLMAVaeLC6/3vAMQT0xhYChv/5kYIedLHeWxDS8AhsxA89pWy2gisKAcvfswlPVA87GM40tq3bBEei6Fl5tLNYCHnotppKFjYQG67Z7OtmkgxC9h2esL+13wUv7TkzqYteS6yR2gFSAzbQ+GGWhn/ZILUSFDW2j33Bi8g16SyPFgvFxlJcigv7j5yxQEDeGBvbqlvxIa+gmUs3DEG43MuE25bHOvb5pRlU4FM0qx/iDz8o2AQim+rTxza1KpPEpAnT7zeFWfbc8oHCmn0zvZonFKr93214oOr2B53PEnuegb8sI2BusV6fpIni3F+Cx4IW4/fMRb3kR7unOeM43CJMNWgMJNcqUXsgwkwPPy/MRzt9AwMUU+/nyCD+X27IcnzzAMuAILLd5hhcYlV19T/xJPKnOveeMPSl1w/6DKq+mvVdGuqfO/IrqjCrl2lLwd1U9gkrWEDEw4tNM1AFN6zkWpnMdFF1JKsme7HRNjgW67smOUJRDCBu3NUG+b8E5KhP+HuLo0wTV9vRjL8ETl2VRBv09ez/PBvXfDGSxKVIZiWV3BT4D0DNJhNF/bcOf+T9mGiOCgnjXzXzQBtfD+4qx7aP45g00v3/gJmVxKftHLX8wId70/Tywyj5yKkZMwJfSYqAhIaBKURDUFeYR9ss9ehFYenhFDhIg2vP8n+L5q7x1Lfz96VYOiB4SzM1LgUE489hNfeSJn3LqxPlIGSrDcVDpaYtAapx9UZzG5A8wuqf+6WO8abMJoDKaM5xPRX0lvXZNaXO9m4xuCAJlfuxYtIRX9K5J6efXYT0Yh0nkdmB9NR4koM5FLRIWaPhBpk7yCOBHMvFLC0GyXyPBETB6IrXEadLAuxcNUiDCdafkWIiXAH2zoVvpvae8TzDKFfUI1hvh8esT3led15ssu4+2WZ24J40HrOJ36P1ccWgLYEktcg+OBZX0dO7EhM9TkRPotqaX9SECt1/uyC8P32mMyNtIQwZ8WVv+UmGBrC37BkG1X1WZBShfo6d3iPweOFZZ+s3PL+JWozbvzmKvuQO2faFElWiUIJ4hqo5m10x3Zyd/85as7lGB1dIP71r8uWAeHRaVbHwtzAO+WLS0cAdDgRm6kfcrM3GbztkuMw0WWceWm3rJi6POwb0vzfuCnrgupoqW5NHFAb2N2e85pTS1+zeolkjonA+sa0dd/dgQGzS/d9639tpWiEBKYi0aJKpb3iFanzhOSFWHRNo3R4q2uzXvYEKhcV6Eiext1ioYo7fPXjGbAfb/zxGlKNgu4JKl+hmnXOPPh3jfOIUT2T5P//CBcj8RKIFesfebxm8g4dAXvO6bnMN1OitoL7g/FMGyQfNj8sePgNBgVj+xHI+Oc2Oi3zPp/pgIvtrVUXA2dV//UIHK7fvov9JYMEZRz4ZNe2/0GwKmYiPVm/91x/xiXOIFsRNxok/FYiL4FFEVTff9U0UeKMN8LtMvsRYZa5fYwr9m8GF+3mFq0/GpnKyXMFnn3/yfOR2KgQ6eE/HsAyIJj3BqP2VWDk8PTgIgcfpbXW07C7uP2WyE0Y2yUZ8N/Mo2QodAa0LxRxX/Afo+SUGz2JkDKfbdYHjPjFTfBCbR5F1hzR6OQCmSyf8Dn2X7ebx/ol8w4aP26bijGMUPOqg3deYvmxl/WCOSxlt6JiQBB2QCmminahr0M7n2nwJfCMiSU0dxfBNLkY6eyIq6sWMFHEHnQvElN4r2Y2JiU/zvwHSIOxEKUwdsrnHMSwjJ3Tmu/dCwlHRZT2QyhIqi4/WOSn1SA+2PnqTnOf1ZslIqEr6zO6Pl6fcCJRu8bf/psTjFbBNCUi0UrUk0kGfS1KSYztPtfxG728f85wIbg2V0Pfgkiq6BdtE8m2reZein+XtlrqI04P0eShaC79poSEh0ZoJjoyq3JklK5xtwih5NWXHWg0DY6MWqk+jaL45mNVJuy985wpaITHi0pYdqOuPvOHrgk5QZPce2XgSOnM2Gccu9qj1ycYZLDstEdwlE8XsksDmdplPyL9/OBNxQjE6zPG0HNl0nEvwpR90NgDf9ehfwMJ15zDaDqrGuJxNTdb8wWTnBJZmqM4CeNOv3A5sKP9XeU3phWwl+8OIJIKvKlswW0FuOHhfo3fkdq96NOn+yvGXrvrXJkEFUnWp/uRMX87/5uiaovYUWJPwk9x+KXyJQVWpOkU9PdKOxHUILh7DphZk7UAbWBnDypsZZvEAUTXGlDU4eO2k1La+n+QtP6etbq0SV+iJtJ6kHrkfjwS6FRcCS1lm4MGTXpBJpFQ462A6DRF7Bf/MqzFh0eIBddnIQw27sQh3uxLggie2Zl6pS1kZBUrGm1Y35agai+tk++OUWRYkZmNeYLJZCQmRE4s832j8n5Exl6M2MhdKqN/z1yXLQSSFw/O/hJR08FIf6HEA4+o94beOkeMuuVvd2VKj1DXbkNbrFaq470XT/EdP96S+NiYK8+P523VrxRWRYL8tIaOx+21BhV2VDzLQYUPcgbl5InCo3oFafDG+V+EYUxWTOR5brhJd9QNHLrnm4Ytvs7XrhtjlJQOI8VaOuafLzud1gSFik5f9w/P5mMz+eHwi7koUufHB0ZM4Dv2ibbWqGun748SDUG3rKhdqf12uYBQbZLur6eDk9H4l9C35lXupCCk/BGEvSO2EegNERxy5CRUm1hXsN+Pe8xj0KorlWt+BDO3r/aW9RsafP+3eFe8z0r1eYCw+390izZiASKmJrUFa/qVdihyoMY5xlGkedOP5E8S8ub8q5DXgzKrzmZ65MuyeEZgu7dThRK7+yTu+IHgH+ky6I97XnWECKkbdYFfPPGP4R5ZA5Dyd+zw6mF6bh0MdnMRe4VrQRcVvGqffeVnnhV4+RrGakofIVaqfiC9LpaNedqLy/i7a0cT9ac3hqgnhhYUDAn6NYxJ5w3oQv7aAYp44Q410GbBZboSVbwxyK4aXL/7LOoc9TXh6xcC+xeESexI878h+3JQ+OCi7960xKLUQb/4dbjeqabpa1Gjn5NKftQ6koEV9fRb153YvXLxk7VSyZCvu/FZ98jERAYq8H75nNl5XtFosR00ZzDl1ERkfebvyjc3Iqpmae4TUXfBCyEPa/DFF1iXRok3MC7OhlxaYnhzqbiP0lxv1D46W0hRJzwclK13fzkUIDoS8YpQ1snMtyDEAIXoP5axyJkTWDZVe9EPI7Hfs+Ajq/KX7BhzZ+5ZUnsA4hi8h59Qbc+Yzuapq0Ca0zi5UR6jJW8Uy6Eh+4fH9ra945+V9GWDrK2lkuS2k23G7Y0yaL+IzCshq+CIpKxyYkWYXW4gU4qOgE6dyy9B9WsORmFm5vQZXpEZ3HBF9+7Z3Qjhi355nLGJuaLkzV3yXBlbn/LXNQqv8ihdmCqbcDxb/WVr9Zk204lK52bqh0XmoxpdTs3IBYChZn52GNDPYpJ8arh4UFSW5OsiWDPE3/twO8lTgAO7sGj9bRLlWJwT1s+gMdUfKNZaXdry8u7Dxmrix6MfHb/iy/eQynQOVrLgtBOnbZV9TyYff8PE4+zufGfwqS1r1PETbk2ojsAK85wx29x1XKT2ftmPSdSb+LM4cxmn6Vnuj2Am1tYFPzSw0B5oWHxi5dUoOf16BpK6lz85FiDsjoQEctmivcnDg5jw+3GF8MZ8HWWXMviesmpxIUjlPui1vVImSwlGz6l5B2yNWfM5mOxMriiKd21H0a0aDJPauGZXg1P4F3gBsS9zVVakUlKNRWBP7ytoNzxs08Se68Mbnyn6nVokrWOMJOFGw7k3/FVWD/qP9A6SPa0uZtogfh91Wa5mUxZOZkbO0+1V78g+/OL/uPO2zrMelhoYBk75wPASUtoASkoxyb2ZbjGaa4gP2mMlIBtAgkb/TjzTTRP+1LIH9a1zAOuTh15Xfk1ur8393XDmB8XsXs9k0B/+mVPJmu02j2FrsAOxRrtQfTQPhQEOMD7/dlbBsvw6uKPwsDS0Z1M7p8+1TaqzF0crLjK3GfGN7Ufgps9fp6+vZqb81zBHEh45ET+D7ff64BFV3UGWzYNndw8XBjC8dheFJ4qnn5+z5eqT1J/Mvl/QUp4TapENcXpkkTJ2t2fPi8kyAWkHgIHnd5UMLZcUO0lWhQ0DuSXQtDWZfz/mjNIzP/rDNKMPpSgx3aIEpzOPzgYw/AlUGtcM//YfDN7nwZrq9s/zf7XZAKZDsM1hafxX3I7RaCj+u2KOZhJwy9yNntoQ0G+3ZCayaHKHJKTevcMPr5n4z2FokgtBNZ+2gZm3sDeVCKF6Cvi6ng5SbbzL4rxrtxaAB1sgxkO+QPf7pJod4SHRG2CyhqQGspDn67DRd3yKk89b79cILaaNqUJv3gGaupkBTwVLmcv45Dd/MESVkQ36X+Y35xxx0oC5FmKoqavDJWw0YVsFXntdZzzFXYXvDi3E4MSZIphwIfGCSB0keEVoWftFKQS+UgldGgN9V745+YD8tJeeUKowgvQb0ZVRWCnS7tMYy/QLitMMGS3rsou7yOAYkT+h71ROb/arI04j9yU+fdohG9gCPz0Qzgf3L4HIQ9dIA5NGgAWy8XdpcD6Cba192rwTwDzViKo4cV3Czi1D+es7+xzgZFwLs5ZWPx2iI46S+8Arktk36dOhsFkGv99WD/iwrD4yhM0RGYQVBCWM8nbM+XG+Rhf/Es/CZ4Yzfl9+p01qLh8XMnOXZRkK6rVElB03uCS5BS+cqaTZIS7l0330SfUaYamoUMUGvJ1UjuBK1JCquaLwjkK31k2SUjmrJMKFTIzPZrqGRSRVQVIZpE3feSFXD2wPs2LrP5N3kiDLSDeRgBxsQhz+BausZYU0iRVAIyn99/xHzRHkKH/Yu1gfxS44x5lnzJqgNLLzZYHpD4dHYf/DU4C0V2vDbmvhjQrA9cy5xuWFMTtkj8mcLoY6CCE+7IJ3PbF0GJcm/a5pAxs8u0rIJ3uQoAIkP0lEmrNw9Twio2ClxFX3iQbHOeubQaCvdSrLGnu3sQzpzHqDObkHWp5yl+xbGJFp3auw7+zRwEJzEXOt5QB50O3iB2yOlWrCh1/gb9NjEbvC9LE4Zeyr3olDnPrD0wbUY4ynMfsmdL4txtwzOvU5BnpA6yfJ2ucxjHdbS6WVf8oO96/zOvyQmdAIQ9KNOXqCA/tnSEKVG5D1Gz88fq7fA/ak15F54Evppb6TqLL0ONgVkmwMEyBjqMhWVEsqigckcOsBJH03ubBJz1S50NHp65J6NOhaLqYZh5hgHfKZGShEV0N9ZZHyfLqcyLbQanKxeg0wyQXEZ1iBpVt2exy6M/9LR0DDafbuj4iPDIntqI866ZQXkqeCH2CYQz4INPXGezcolJo1JlXHZp+pheoPM/CfPJjhBcNy8EcKiLc/Six+LABKsUAJ6U+R6poqPoEkd8mGp40YctsYZ+eE25UtkdjGLHMPRFiFmw9RenadIBN5qoDdLxPx/7mpJW32xPS694jZhT4Kq/PfXGrBtCLYdUISfy25OuwhpuXpFNeN0y793uE8z+8Dqa7rkzEm9eggFUTZrmEPTr6HwnUk4IrRI55ojSxjP3vGYCEP74VUJ2lXag5nZWYQn0ZWbi7VbU8feq4+vRv6FW1x+voI/hdQnUGKsJmPySgTW+YgZzkI+4f0OkuAP1SWd3JGe8h5MSaPAr24D//5yvFtbWCK3CnoeYDqFOWWGILtAP1SKdru5fYnLVl+4lR0WGSFqtXPbTL0BEFgNJOSSsgcYmD39jzOEnHzExUhp538VnseJxVG0xNTyi2hOO4gw/YsnPKR+Sk4BSgAp7cJ2GPb8qthDBimjwMonfh3d+PzkGPvOfgS685VrfK/Y2eJkGdXDzdKNEEW7ppm1ITLFrvQl+5vWDxLVNzztQA1YWgkcVWPdZLTqU8/wlhAXIuUiahKu5oFCNbAizy75HqXxbZcSYZBfjdyErvwCwfF/b2uk+jTL0gykXGEeq0BDEWJ1hryy/HPhy/Jo1XojFkZ/VaPkYnDvZbxKgcwQKaTw/6maZAXl2KKBcUHuguzjbkzX39hXfxBTrLMKH9h+Zl00zATlKdqh/dpP6+Fa7YQyo8aIKwB+SNC5x0aCFobzaxb7DoCWdjcmgXVMUwS7Pdhbz++EV7tgMWpiXa5qXA6vAKP7T17ob2FCMqpyTqk177Aj4GzcMkTcqDWmc01lUiOguKWuaJGZXBPWf4ngiOAc6zgbk4gAjAfbZ5qudwAAC3yyO61idcPWrTREg/PcZ+fr/BrqYTw+HMxKw50VHSv24p/Ch6nR1yLJ73xcEMyeJnU4xywDknHmc2fSEgEeZvuhnbDgW+D5ZFvS91EBOpibGck0w1U/zKdGQCtb9OdmmiwTdPXZ4dgQE7Yuj4PmHDJJRoqReaKwbJBtiql+rXfh5g5MaG7Clpb+psw0O3h6jFr03+2UCIo5p6x/BwSgBnhw3foe8eaINSj2s9BN1Qzj4CofmzZVc+x92cOn+BfIyFjBLeAtHOSquw9G3aOZVeND2F+vs4RuCXiGcXYXy0W/XDf3l8F8hU2z+ebyuxP/0f4vTffyxc1sJ3WfAtYmfPfAVlXUDnT7+3PEAa0Uh8Asxr4bsAEEFR9EQSiCC8R2ysuSmfHtTMPRZwZThdf8xXqFf1NF1fDz7GOHZE/5lvGUatmt+ZxfHdpR5OxaMc7n2xBXM0x8GufMUjcOxKlAuYOhvuNrlf3TSxJ1MoCPFcPJzdZQZp6pwUdI1cDawuVyqX2R1k6tlnLcDS42itxyPR2b24Vqkng8uzPU89wBtM4ZiUO0+cbR9cQBldHelA+JDCtB4FD3LKc8/1DxAhKqEavpE1FOy5/KfkSfc+VQBdO+j64QGxi0GFpCnwurqRvaTKWLfdC8r+JrqlPRvLhJufvLssaS9pZgvnOYy8rv6yjhcpsb591ccghj69JzA4Gba9zQOQcRhClmh2sVuBZ+usJ+fCdU5rdShA1EqzS08MSzH08dJo6o2YTeWhXWWjSXSxkZPsXB+tN7OW/A/GBCGqL1Sk7CDxC+kvKeQsvmqXWwVswJ3VjTHddz/gdURp9Yf0RAM97R3GyMoKwoh/GSdOiRjSgWkzwdoAbuA+nNjC7O4ILcCYcWggVKUZjKWReZKWKjG0zpEjMPtd0MkucGSAWiod/+R8zMb9zthF/DYsyPElYvueyluQ8BG0ZCB+lYbSyrq2Q2/3x046xQnakhVoB68s66eFQUBSt4LYv5KbwTnP/6qUAjsa7dfFoNC3uPzibIt+5kKHWJ4haSY/WOjIba5Sg4SPHNFD8M3lriOMQX783/klh1JBV+FxZkIY0Sa2OwMb28zyHVs2f1e5nVWsDLA6omWGaHkainbRMnQu5RobiSJl6EFJjBn8L5bmGQmvHDAEM8Q0VerlwmVS9y230AcHWFhZTyMjoWUMq0SV3tZ6b/25U+uEYEe6V6iK+HXsehf40JF/r7+QAcgRV0Wzi3559e2k8KLTliNCgGZN44ARw5cVytgze1B7LdP7/gZuIxYo9WgerMWdy7H8tB6sekltP7AAcW0SiI70kpNPD/N1leNynecwC5KnxroM1QVqQ5msmsdmG1toDQ52kEKOCt+bOG+GyuPiiluAliWK0l/+DfhvYpoZFnro/iVXDzaVSMQIuIzdTz9/OB1lpJ4VNPgF8Zy0fOC3l71JhtITqeEtyUi/P1xVITdVL/lI6ofAhfdJ7EDG5viOD/CdvSgEjwgWbjbYmvkr/N8rr7IpL+++DeJiN7wY0cqNtz9eX38yGw6vLoYmV5jkPpwY5hYSmGi+WgqUzJCgh+4vfgy4OtGZ3lq45PZsHA2ajKbi0r5Rc4fJpTJCH++59OCJtE0H6y1bhMJRcRRvBwwcn8OP8br1zZt7vuElGoh6HaNDM4EX7dKeiUW1xxySz+wb2Z+wUa3NauaPeIhgcshROE8cjRjGXYU7RasQuPYKBWFo9cbB4qjWumNtf7VEpG3Bn642uHgPVneOTWj/c0dnw6b9jbE0sLFNMQESqkXRD7Jy7644NJPkKiLRgrisa4ICSjfBPlZYpgAcc8kpYVNK+m0sdDTafEthack5b3GL6d7FYSIaPYF4uoYiO5vevaMg2PjkBgqCkI//7ve/FmejrTnFnaEgUAAAAAA==" alt="Green Bay Metro Fire Department">
+<h1>FLSA Lookup<small>Green Bay Metro Fire Department</small></h1>
+</div>
+<nav id="nav">
+<button data-v="date" class="on">By Date</button>
+<button data-v="flsa">By FLSA #</button>
+<button data-v="cal">Calendar</button>
+<button data-v="set">Settings</button>
+</nav>
+</div></header>
+
+<main>
+
+<!-- ===== BY DATE ===== -->
+<style>
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--line)}
+.stat.sA::before{background:var(--A)}.stat.sB::before{background:var(--B)}.stat.sC::before{background:#111}.stat.gold::before{background:var(--gold)}
+.stat .k{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-size:32px;font-weight:800;line-height:1.1;margin-top:4px;letter-spacing:-.02em}
+.stat .v.sm{font-size:20px}
+.others{margin-top:12px;font-size:14px;color:var(--mut)}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.st{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.st b{display:block;margin-bottom:4px}
+.st span{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:600}
+</style>
+<section class="view on" id="v-date">
+<div class="card">
+  <div class="row">
+    <button class="btn" id="dPrev" title="Previous day">&#9664;</button>
+    <input type="date" id="dDate" style="font-size:17px;font-weight:700;padding:8px 12px">
+    <button class="btn" id="dNext" title="Next day">&#9654;</button>
+    <button class="btn" id="dToday">Today</button>
+    <span class="mut" id="dDow"></span>
+  </div>
+  <div class="big">
+    <div class="stat" id="dShiftCard"><div class="k">On duty</div><div class="v" id="dShift">—</div></div>
+    <div class="stat"><div class="k">FLSA #</div><div class="v" id="dFlsa">—</div></div>
+    <div class="stat"><div class="k">Day of round</div><div class="v sm" id="dRound">—</div></div>
+    <div class="stat gold"><div class="k">Holiday</div><div class="v sm" id="dHol">—</div></div>
+  </div>
+  <div class="others" id="dOthers"></div>
+</div>
+<div class="card">
+  <div class="row" style="justify-content:space-between"><b id="dRosterTitle">Roster positions on this FLSA day</b><span class="mut" id="dRosterCount"></span></div>
+  <div class="stations" id="dStations"></div>
+</div>
+</section>
+
+<!-- ===== BY FLSA # ===== -->
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 0;width:42px;cursor:pointer;font-weight:700;transition:background .12s}
+.chips button:hover{background:var(--line)}
+.chips button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.chips button.on.sA{background:var(--A);border-color:var(--A)}.chips button.on.sB{background:var(--B);border-color:var(--B)}.chips button.on.sC{background:#111;border-color:#111}
+.chips button.sh{width:auto;padding:6px 14px}
+</style>
+<section class="view" id="v-flsa">
+<div class="card">
+  <div class="row" style="gap:20px;align-items:flex-start">
+    <label class="f">Year<input type="number" id="fYear" min="2020" max="2099" style="width:100px"></label>
+    <label class="f">Shift<div class="chips" id="fShift"><button class="sh on" data-s="All">All</button><button class="sh sA" data-s="A">A</button><button class="sh sB" data-s="B">B</button><button class="sh sC" data-s="C">C</button></div></label>
+  </div>
+  <label class="f" style="margin-top:12px">FLSA #<div class="chips" id="fNum"></div></label>
+</div>
+<div class="card">
+  <div class="row" style="justify-content:space-between"><b id="fTitle">Dates</b><span class="mut" id="fCount"></span></div>
+  <table id="fTable"><thead><tr><th>Date</th><th>Day</th><th>Shift</th><th>Round</th><th>Holiday</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="card">
+  <b>Roster positions assigned this FLSA #</b>
+  <div class="stations" id="fStations"></div>
+</div>
+</section>
+
+<!-- ===== CALENDAR ===== -->
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cal .dh{text-align:center;font-size:12px;color:var(--mut);font-weight:700;padding:4px 0}
+.cal .d{min-height:64px;border:1px solid var(--line);border-radius:9px;padding:5px 6px;cursor:pointer;background:var(--card);position:relative;font-size:13px;transition:transform .1s}
+.cal .d:not(.pad):hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.cal .d:hover{outline:2px solid var(--acc)}
+.cal .d.pad{opacity:.3;cursor:default}
+.cal .d .n{position:absolute;top:4px;right:6px;color:var(--mut);font-size:12px;font-weight:600}
+.cal .d.work{color:#fff}.cal .d.work .n{color:rgba(255,255,255,.85)}
+.cal .d.wA{background:var(--A);border-color:var(--A)}.cal .d.wB{background:var(--B);border-color:var(--B)}.cal .d.wC{background:#111;border-color:#111}
+.cal .d .w{font-weight:800;font-size:13px}
+.cal .d .fl{font-size:12px;opacity:.9}
+.cal .d.flsa{outline:3px solid var(--hol);outline-offset:-3px;background:var(--hol)!important;border-color:var(--hol)!important;color:#111}
+.cal .d.flsa .n{color:#111}
+.cal .d.flsa .w{font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.cal .d.today .n{text-decoration:underline;text-underline-offset:2px}
+.clegend{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;align-items:center}
+.clegend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.csum{font-size:14px;color:var(--mut);margin-top:8px}
+.months{display:grid;gap:18px;margin-top:12px}
+.months.n1{grid-template-columns:1fr}
+.months.n3,.months.n6,.months.n12{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.mo h4{margin:0 0 4px;font-size:15px;color:var(--navy2);text-transform:uppercase;letter-spacing:.06em}
+@media(prefers-color-scheme:dark){.mo h4{color:#c7d2fe}}
+.months.n3 .cal,.months.n6 .cal,.months.n12 .cal{gap:2px;margin-top:4px}
+.months.n3 .d,.months.n6 .d,.months.n12 .d{min-height:34px;padding:3px 4px;font-size:11px;border-radius:5px}
+.months.n3 .d .n,.months.n6 .d .n,.months.n12 .d .n{font-size:10px;top:2px;right:3px}
+.months.n3 .d .fl,.months.n6 .d .fl,.months.n12 .d .fl{display:none}
+.months.n3 .d .w,.months.n6 .d .w,.months.n12 .d .w{font-size:11px}
+.months.n3 .csum,.months.n6 .csum,.months.n12 .csum{font-size:12px;margin-top:4px}
+@media(max-width:520px){.cal .d{min-height:50px;padding:3px 4px}.cal .d .n{font-size:10px;top:2px;right:3px}.cal .d .fl{display:none}}
+</style>
+<section class="view" id="v-cal">
+<div class="card">
+  <div class="row" style="gap:20px;align-items:flex-start">
+    <label class="f">Your shift<div class="chips" id="cShift"><button class="sh sA" data-s="A">A</button><button class="sh sB" data-s="B">B</button><button class="sh sC" data-s="C">C</button></div></label>
+    <label class="f">Your FLSA #<div class="chips" id="cNum"></div></label>
+  </div>
+</div>
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div class="row"><button class="btn" id="cPrev">&#9664;</button><b id="cTitle" style="font-size:18px;min-width:160px;text-align:center"></b><button class="btn" id="cNext">&#9654;</button><button class="btn" id="cToday">Today</button>
+    <div class="chips" id="cSpan" style="margin-left:6px"><button class="sh" data-n="1">1 mo</button><button class="sh" data-n="3">3 mo</button><button class="sh" data-n="6">6 mo</button><button class="sh" data-n="12">12 mo</button></div></div>
+    <div class="clegend"><span><i id="cLegWork"></i>Work day</span><span><i style="background:var(--hol)"></i>FLSA day</span><span class="mut">Number = FLSA # of that work day. Click a day for details.</span></div>
+  </div>
+  <div class="months" id="months"></div>
+</div>
+</section>
+
+<!-- ===== SETTINGS ===== -->
+<style>
+.set table input,.set table select{padding:5px 7px;width:100%}
+.set .w60{width:70px}
+.set h3{margin:0 0 8px;font-size:16px}
+.set p{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.saved{color:var(--B);font-weight:600;font-size:14px;margin-left:10px}
+</style>
+<section class="view set" id="v-set">
+<div class="card">
+  <h3>Rotation anchors</h3>
+  <p>The first work day on which each shift was FLSA #1. Each shift works 3 days on alternating days, then is off 4 (a 9-day pattern); FLSA # counts up 1 per work day and wraps 18 → 1, so a full cycle is 54 days. Only change these if the department resets the rotation.</p>
+  <div class="row">
+    <label class="f sA">A shift<input type="date" id="aA"></label>
+    <label class="f sB">B shift<input type="date" id="aB"></label>
+    <label class="f sC">C shift<input type="date" id="aC"></label>
+  </div>
+</div>
+<div class="card">
+  <h3>Holidays</h3>
+  <p>Types: <b>Fixed</b> = month + day. <b>Nth</b> = nth weekday of a month (e.g. 4th Thursday of November). <b>Last</b> = last weekday of a month. <b>Easter</b>, <b>Super Bowl</b> and <b>Deer Opener</b> (Saturday before Thanksgiving) are built in. Super Bowl dates are entered per year below.</p>
+  <table id="hTable"><thead><tr><th>Holiday</th><th>Type</th><th>Month</th><th>Day / Nth</th><th>Weekday</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="row" style="margin-top:10px"><button class="btn s" id="hAdd">+ Add holiday</button>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px">Super Bowl dates<input id="sbDates" style="width:300px" placeholder="2026-02-08, 2027-02-14, 2028-02-13"></label></div>
+</div>
+<div class="card">
+  <h3>Roster (positions and FLSA day numbers)</h3>
+  <p>From the 2027 blank roster. One line per station: <code>Station name: Pos/#, Pos/#, …</code>. The same positions apply to all three shifts.</p>
+  <textarea id="roster" rows="12" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:14px/1.5 ui-monospace,Menlo,monospace"></textarea>
+</div>
+<div class="row">
+  <button class="btn p" id="sSave">Save settings</button>
+  <button class="btn" id="sReset">Reset to defaults</button>
+  <span class="saved" id="sMsg"></span>
+</div>
+</section>
+
+<footer>GBMFD FLSA Lookup · 9-day rotation, 18-day FLSA cycle · Settings hold the anchors, holidays and roster.</footer>
+</main>
+
+<script>
+// ---------- defaults ----------
+const DEF = {
+  anchors: { A: '2026-01-04', B: '2026-01-07', C: '2026-01-10' },
+  holidays: [
+    ["New Year's Day","Fixed",1,1,0],["Martin Luther King Jr. Day","Nth",1,3,2],["Groundhog Day","Fixed",2,2,0],
+    ["Super Bowl","SuperBowl",0,0,0],["Valentine's Day","Fixed",2,14,0],["Daylight Saving (Start)","Nth",3,2,1],
+    ["St. Patrick's Day","Fixed",3,17,0],["Easter","Easter",0,0,0],["Tax Day","Fixed",4,15,0],["Cinco de Mayo","Fixed",5,5,0],
+    ["Mother's Day","Nth",5,2,1],["Memorial Day","Last",5,0,2],["Juneteenth","Fixed",6,19,0],["Father's Day","Nth",6,3,1],
+    ["Independence Day","Fixed",7,4,0],
+    ["Labor Day","Nth",9,1,2],["Patriot Day","Fixed",9,11,0],["Columbus Day","Nth",10,2,2],["Halloween","Fixed",10,31,0],
+    ["Daylight Saving (End)","Nth",11,1,1],["Veteran's Day","Fixed",11,11,0],["Thanksgiving","Nth",11,4,5],
+    ["Gun Deer Opener","DeerOpener",0,0,0],["Pearl Harbor Remembrance Day","Fixed",12,7,0],
+    ["Christmas Eve","Fixed",12,24,0],["Christmas Day","Fixed",12,25,0],["New Year's Eve","Fixed",12,31,0]
+  ],
+  superBowl: '2026-02-08, 2027-02-14, 2028-02-13',
+  roster:
+`Station 2: Capt/16, Lt/3, Lt/18, Eng/10, Eng/1, Eng/12, FF/14, FF/6, FF/2, FF/8, FF/11, FF/4
+Station 3: Capt/13, Lt/12, Eng/5, Eng/15, FF/14, FF/8, FF/17, FF/9
+Station 4: Capt/7, Eng/18, FF/11, FF/13
+Station 5: Capt/9, Lt/5, Eng/2, Eng/7, FF/16, FF/3, FF/10, FF/1
+Station 6: Capt/10, Lt/2, Lt/4, Eng/3, Eng/13, Eng/16, FF/7, FF/12, FF/6, FF/5, FF/14, FF/9
+Station 7: Capt/6, Lt/1, Eng/18, Eng/4, FF/17, FF/8, FF/15, FF/2
+Station 8: Capt/1, Lt/16, Eng/9, Eng/17, FF/11, FF/15, FF/13, FF/7
+Station 9: Capt/10, Eng/11, FF/5, FF/8
+Swing: Capt/15`
+};
+let cfg = JSON.parse(JSON.stringify(DEF));
+try { const s = localStorage.getItem('gbmfd-flsa-cfg'); if (s) cfg = Object.assign({}, DEF, JSON.parse(s)); } catch (e) {}
+
+// ---------- date helpers (all local, no time zone drift) ----------
+const MS = 86400000;
+const mk = (y, m, d) => new Date(y, m - 1, d);                 // local midnight
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return mk(y, m, d); };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const addD = (d, n) => mk(d.getFullYear(), d.getMonth() + 1, d.getDate() + n);
+const dayDiff = (a, b) => Math.round((mk(a.getFullYear(), a.getMonth() + 1, a.getDate()) - mk(b.getFullYear(), b.getMonth() + 1, b.getDate())) / MS);
+const mod = (a, n) => ((a % n) + n) % n;
+const DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt = d => (d.getMonth() + 1) + '/' + d.getDate() + '/' + d.getFullYear();
+
+// ---------- shift / FLSA math ----------
+// Each shift: days since its anchor i; j = i mod 9; works when j is 0, 2 or 4.
+// FLSA # = ((floor(i/9)*3 + j/2) mod 18) + 1
+function shiftInfo(d, s) {
+  const i = dayDiff(d, parse(cfg.anchors[s]));
+  const j = mod(i, 9);
+  if (j !== 0 && j !== 2 && j !== 4) return null;
+  return ((mod(Math.floor(i / 9) * 3 + j / 2, 18)) + 1);
+}
+const ROUND = ['First', 'Middle', 'Last'];
+const roundOf = n => ROUND[(n - 1) % 3];
+function onDuty(d) {
+  for (const s of ['A', 'B', 'C']) { const n = shiftInfo(d, s); if (n) return { shift: s, flsa: n }; }
+  return null;
+}
+// All dates in a year on which shift s works FLSA # n
+function datesFor(year, s, n) {
+  const anchor = parse(cfg.anchors[s]);
+  const off = Math.floor((n - 1) / 3) * 9 + 2 * ((n - 1) % 3);
+  const first = addD(anchor, off);
+  const start = mk(year, 1, 1), end = mk(year, 12, 31);
+  const k0 = Math.ceil(dayDiff(start, first) / 54);
+  const out = [];
+  for (let k = k0 - 1; ; k++) { const d = addD(first, 54 * k); if (d > end) break; if (d >= start) out.push(d); }
+  return out;
+}
+
+// ---------- holidays ----------
+function easter(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+    g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+    l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  return mk(y, mo, da);
+}
+function nth(y, m, n, wd) { // wd: 1=Sun..7=Sat
+  const first = mk(y, m, 1); const delta = mod((wd - 1) - first.getDay(), 7);
+  return mk(y, m, 1 + delta + 7 * (n - 1));
+}
+function lastWd(y, m, wd) { const last = mk(y, m + 1, 0); const delta = mod(last.getDay() - (wd - 1), 7); return mk(y, m + 1, -delta); }
+function holidayDate(h, y) {
+  const [name, type, m, d, wd] = h;
+  switch (type) {
+    case 'Fixed': return mk(y, m, d);
+    case 'Nth': return nth(y, m, d, wd);
+    case 'Last': return lastWd(y, m, wd);
+    case 'Easter': return easter(y);
+    case 'DeerOpener': { const t = cfg.holidays.find(x => x[1] === 'Nth' && /thanksgiving/i.test(x[0])); const tg = t ? holidayDate(t, y) : nth(y, 11, 4, 5); return addD(tg, -5); }
+    case 'SuperBowl': { const s = (cfg.superBowl || '').split(/[,\s]+/).find(x => x.startsWith(String(y))); return s ? parse(s) : null; }
+  }
+  return null;
+}
+const holCache = {};
+function holidaysOf(y) {
+  if (holCache[y]) return holCache[y];
+  const map = {};
+  for (const h of cfg.holidays) { const dt = holidayDate(h, y); if (dt && !isNaN(dt)) (map[iso(dt)] = map[iso(dt)] || []).push(h[0]); }
+  return holCache[y] = map;
+}
+const holidayNames = d => (holidaysOf(d.getFullYear())[iso(d)] || []);
+
+// ---------- roster ----------
+function parseRoster() {
+  const out = [];
+  for (const line of (cfg.roster || '').split('\n')) {
+    const m = line.match(/^\s*([^:]+):\s*(.*)$/); if (!m) continue;
+    const pos = m[2].split(',').map(x => x.trim()).filter(Boolean).map(x => { const [p, n] = x.split('/'); return { pos: p.trim(), n: parseInt(n) }; }).filter(x => x.n);
+    out.push({ station: m[1].trim(), pos });
+  }
+  return out;
+}
+function renderStations(el, n) {
+  const r = parseRoster(); let total = 0; el.innerHTML = '';
+  for (const st of r) {
+    const hits = st.pos.filter(p => p.n === n); if (!hits.length) continue; total += hits.length;
+    const div = document.createElement('div'); div.className = 'st';
+    div.innerHTML = '<b>' + esc(st.station) + '</b>' + hits.map(p => '<span>' + esc(p.pos) + '</span>').join('');
+    el.appendChild(div);
+  }
+  if (!total) el.innerHTML = '<span class="mut">No roster positions carry this FLSA #.</span>';
+  return total;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shiftPill = s => '<span class="pill b' + s + '">' + s + '</span>';
+
+// ---------- state ----------
+const state = { view: 'date', date: iso(new Date()), fYear: new Date().getFullYear(), fShift: 'All', fNum: 1, cShift: 'A', cNum: 1, cSpan: 1, calY: new Date().getFullYear(), calM: new Date().getMonth() + 1 };
+const $ = id => document.getElementById(id);
+
+// ---------- views ----------
+function showView(v) {
+  state.view = v;
+  document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + v));
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'date') renderDate(); if (v === 'flsa') renderFlsa(); if (v === 'cal') renderCal(); if (v === 'set') renderSet();
+  snap();
+}
+function renderDate() {
+  const d = parse(state.date); $('dDate').value = state.date;
+  $('dDow').textContent = DOW[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  const od = onDuty(d);
+  if (od) {
+    $('dShift').innerHTML = '<span class="s' + od.shift + '">' + od.shift + ' Shift</span>'; $('dShiftCard').className = 'stat s' + od.shift;
+    $('dFlsa').textContent = od.flsa; $('dRound').textContent = roundOf(od.flsa) + ' day';
+    $('dRosterTitle').textContent = od.shift + ' Shift positions with FLSA #' + od.flsa + ' on ' + fmt(d);
+    const c = renderStations($('dStations'), od.flsa); $('dRosterCount').textContent = c + ' position' + (c === 1 ? '' : 's');
+  } else { $('dShift').textContent = '—'; $('dShiftCard').className = 'stat'; $('dFlsa').textContent = '—'; $('dRound').textContent = '—'; $('dStations').innerHTML = ''; $('dRosterCount').textContent = ''; }
+  const h = holidayNames(d); $('dHol').innerHTML = h.length ? h.map(x => '<span class="hol">' + esc(x) + '</span>').join(' ') : '<span class="mut">none</span>';
+  // other shifts: next work day + FLSA
+  const parts = [];
+  for (const s of ['A', 'B', 'C']) { if (od && od.shift === s) continue; let t = d; for (let k = 1; k <= 9; k++) { t = addD(d, k); const n = shiftInfo(t, s); if (n) { parts.push('<span class="s' + s + '"><b>' + s + '</b></span> next works ' + DOW[t.getDay()].slice(0, 3) + ' ' + fmt(t) + ' (FLSA #' + n + ')'); break; } } }
+  $('dOthers').innerHTML = parts.join(' &nbsp;·&nbsp; ');
+}
+function renderFlsa() {
+  $('fYear').value = state.fYear;
+  document.querySelectorAll('#fShift button').forEach(b => b.classList.toggle('on', b.dataset.s === state.fShift));
+  const nb = $('fNum'); if (!nb.children.length) for (let i = 1; i <= 18; i++) { const b = document.createElement('button'); b.textContent = i; b.dataset.n = i; b.onclick = () => { state.fNum = i; renderFlsa(); snap(); }; nb.appendChild(b); }
+  nb.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.n === state.fNum));
+  const shifts = state.fShift === 'All' ? ['A', 'B', 'C'] : [state.fShift];
+  let rows = [];
+  for (const s of shifts) for (const d of datesFor(state.fYear, s, state.fNum)) rows.push({ d, s });
+  rows.sort((a, b) => a.d - b.d);
+  $('fTitle').textContent = 'FLSA #' + state.fNum + ' (' + roundOf(state.fNum).toLowerCase() + ' day of the round) — ' + (state.fShift === 'All' ? 'all shifts' : state.fShift + ' shift') + ', ' + state.fYear;
+  $('fCount').textContent = rows.length + ' date' + (rows.length === 1 ? '' : 's');
+  const tb = $('fTable').querySelector('tbody');
+  tb.innerHTML = rows.map(r => { const h = holidayNames(r.d); return '<tr><td><a href="#" data-d="' + iso(r.d) + '" class="s' + r.s + '" style="font-weight:700;text-decoration:none">' + fmt(r.d) + '</a></td><td>' + DOW[r.d.getDay()] + '</td><td>' + shiftPill(r.s) + '</td><td>' + roundOf(state.fNum) + ' day</td><td>' + h.map(x => '<span class="hol">' + esc(x) + '</span>').join(' ') + '</td></tr>'; }).join('') || '<tr><td colspan="5" class="mut">No dates.</td></tr>';
+  tb.querySelectorAll('a[data-d]').forEach(a => a.onclick = e => { e.preventDefault(); state.date = a.dataset.d; showView('date'); });
+  renderStations($('fStations'), state.fNum);
+}
+function monthBlock(y, m, S, N, compact) {
+  const wrap = document.createElement('div'); wrap.className = 'mo';
+  const h = document.createElement('h4'); h.textContent = MON[m - 1] + ' ' + y; wrap.appendChild(h);
+  const el = document.createElement('div'); el.className = 'cal';
+  el.innerHTML = DOW.map(d => '<div class="dh">' + d.slice(0, compact ? 1 : 3) + '</div>').join('');
+  const first = mk(y, m, 1), days = mk(y, m + 1, 0).getDate(), today = iso(new Date());
+  const start = addD(first, -first.getDay()); let work = 0, flsaDays = [];
+  for (let i = 0; i < 42; i++) {
+    const d = addD(start, i); if (i >= first.getDay() + days && d.getDay() === 0) break;
+    const pad = d.getMonth() !== m - 1; const n = shiftInfo(d, S); const isF = n === N;
+    const div = document.createElement('div');
+    div.className = 'd' + (pad ? ' pad' : '') + (n ? ' work w' + S : '') + (isF ? ' flsa' : '') + (iso(d) === today ? ' today' : '');
+    div.innerHTML = '<span class="n">' + d.getDate() + '</span>' + (isF ? '<div class="w">' + (compact ? 'FLSA' : 'FLSA day') + '</div><div class="fl">#' + n + ' · ' + roundOf(n) + '</div>' : n ? '<div class="w">' + (compact ? n : S) + '</div><div class="fl">#' + n + ' · ' + roundOf(n) + '</div>' : '');
+    if (!pad) { div.onclick = () => { state.date = iso(d); showView('date'); }; if (n) work++; if (isF) flsaDays.push(compact ? (m + '/' + d.getDate()) : fmt(d)); }
+    el.appendChild(div);
+  }
+  wrap.appendChild(el);
+  const sum = document.createElement('div'); sum.className = 'csum';
+  sum.textContent = work + ' work day' + (work === 1 ? '' : 's') + (flsaDays.length ? ' · FLSA #' + N + ' on ' + flsaDays.join(' & ') : ' · no FLSA #' + N);
+  wrap.appendChild(sum);
+  return wrap;
+}
+function renderCal() {
+  const S = state.cShift, N = state.cNum, span = state.cSpan;
+  document.querySelectorAll('#cShift button').forEach(b => b.classList.toggle('on', b.dataset.s === S));
+  document.querySelectorAll('#cSpan button').forEach(b => b.classList.toggle('on', +b.dataset.n === span));
+  const nb = $('cNum'); if (!nb.children.length) for (let i = 1; i <= 18; i++) { const b = document.createElement('button'); b.textContent = i; b.dataset.n = i; b.onclick = () => { state.cNum = i; renderCal(); snap(); }; nb.appendChild(b); }
+  nb.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.n === N));
+  $('cLegWork').style.background = S === 'A' ? 'var(--A)' : S === 'B' ? 'var(--B)' : '#111';
+  let y = state.calY, m = state.calM;
+  const endM = m + span - 1, ey = y + Math.floor((endM - 1) / 12), em = ((endM - 1) % 12) + 1;
+  $('cTitle').textContent = span === 1 ? MON[m - 1] + ' ' + y : MON[m - 1].slice(0, 3) + ' ' + y + ' – ' + MON[em - 1].slice(0, 3) + ' ' + ey;
+  const box = $('months'); box.className = 'months n' + span; box.innerHTML = '';
+  for (let k = 0; k < span; k++) { box.appendChild(monthBlock(y, m, S, N, span > 1)); m++; if (m > 12) { m = 1; y++; } }
+}
+function renderSet() {
+  $('aA').value = cfg.anchors.A; $('aB').value = cfg.anchors.B; $('aC').value = cfg.anchors.C;
+  $('sbDates').value = cfg.superBowl; $('roster').value = cfg.roster;
+  const tb = $('hTable').querySelector('tbody'); tb.innerHTML = '';
+  const types = ['Fixed', 'Nth', 'Last', 'Easter', 'SuperBowl', 'DeerOpener'];
+  cfg.holidays.forEach((h, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><input value="' + esc(h[0]) + '" data-k="0"></td><td><select data-k="1">' + types.map(t => '<option' + (t === h[1] ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td>' +
+      '<td><input class="w60" type="number" min="1" max="12" value="' + (h[2] || '') + '" data-k="2"></td><td><input class="w60" type="number" min="1" max="31" value="' + (h[3] || '') + '" data-k="3"></td>' +
+      '<td><select data-k="4">' + ['', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((w, i) => '<option value="' + i + '"' + (i === (h[4] || 0) ? ' selected' : '') + '>' + w + '</option>').join('') + '</select></td>' +
+      '<td><button class="btn s" title="Remove">✕</button></td>';
+    tr.querySelectorAll('[data-k]').forEach(inp => inp.oninput = () => { const k = +inp.dataset.k; h[k] = k === 0 || k === 1 ? inp.value : (+inp.value || 0); });
+    tr.querySelector('button').onclick = () => { cfg.holidays.splice(idx, 1); renderSet(); };
+    tb.appendChild(tr);
+  });
+}
+function saveCfg() {
+  cfg.anchors = { A: $('aA').value || DEF.anchors.A, B: $('aB').value || DEF.anchors.B, C: $('aC').value || DEF.anchors.C };
+  cfg.superBowl = $('sbDates').value; cfg.roster = $('roster').value;
+  for (const k in holCache) delete holCache[k];
+  try { localStorage.setItem('gbmfd-flsa-cfg', JSON.stringify(cfg)); } catch (e) {}
+  $('sMsg').textContent = 'Saved'; setTimeout(() => $('sMsg').textContent = '', 2000);
+}
+
+// ---------- wiring ----------
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => showView(b.dataset.v));
+$('dDate').onchange = e => { if (e.target.value) { state.date = e.target.value; renderDate(); snap(); } };
+$('dPrev').onclick = () => { state.date = iso(addD(parse(state.date), -1)); renderDate(); snap(); };
+$('dNext').onclick = () => { state.date = iso(addD(parse(state.date), 1)); renderDate(); snap(); };
+$('dToday').onclick = () => { state.date = iso(new Date()); renderDate(); snap(); };
+$('fYear').onchange = e => { state.fYear = +e.target.value || new Date().getFullYear(); renderFlsa(); snap(); };
+document.querySelectorAll('#fShift button').forEach(b => b.onclick = () => { state.fShift = b.dataset.s; renderFlsa(); snap(); });
+document.querySelectorAll('#cShift button').forEach(b => b.onclick = () => { state.cShift = b.dataset.s; renderCal(); snap(); });
+$('cPrev').onclick = () => { state.calM -= state.cSpan; while (state.calM < 1) { state.calM += 12; state.calY--; } renderCal(); snap(); };
+$('cNext').onclick = () => { state.calM += state.cSpan; while (state.calM > 12) { state.calM -= 12; state.calY++; } renderCal(); snap(); };
+document.querySelectorAll('#cSpan button').forEach(b => b.onclick = () => { state.cSpan = +b.dataset.n; if (state.cSpan === 12) { const t = new Date(); state.calY = t.getFullYear(); state.calM = t.getMonth() + 1; } renderCal(); snap(); });
+$('cToday').onclick = () => { const t = new Date(); state.calY = t.getFullYear(); state.calM = t.getMonth() + 1; renderCal(); snap(); };
+$('hAdd').onclick = () => { cfg.holidays.push(['New holiday', 'Fixed', 1, 1, 0]); renderSet(); };
+$('sSave').onclick = saveCfg;
+$('sReset').onclick = () => { cfg = JSON.parse(JSON.stringify(DEF)); for (const k in holCache) delete holCache[k]; try { localStorage.removeItem('gbmfd-flsa-cfg'); } catch (e) {} renderSet(); $('sMsg').textContent = 'Defaults restored'; setTimeout(() => $('sMsg').textContent = '', 2000); };
+document.addEventListener('keydown', e => { if (state.view !== 'date' || /input|select|textarea/i.test(e.target.tagName)) return; if (e.key === 'ArrowLeft') $('dPrev').click(); if (e.key === 'ArrowRight') $('dNext').click(); });
+
+// keep place across republishes
+const hot = window.claude && window.claude.hot;
+function snap() { try { hot && hot.snapshot && hot.snapshot(() => state); } catch (e) {} }
+function start(saved) { if (saved && saved.view) Object.assign(state, saved); showView(state.view); }
+if (hot && hot.ready) hot.ready(start); else start({});
+</script>
+</body>
+</html>
